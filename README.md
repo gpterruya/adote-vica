@@ -522,7 +522,7 @@ npm run build && npm run check
 
 #### Fotos e fontes leves
 
-No plano gratuito do Firebase Hosting, a transferência é limitada a **360 MB por dia**. Se o limite for atingido, o site sai do ar até o dia seguinte. Por isso:
+O Firebase Hosting tem uma cota gratuita de transferência de **360 MB por dia**. Desde 29/11/2026, o projeto está no plano Blaze (seção 7.5, "Plano e custos"): o que passar da cota é cobrado, mas o site não sai mais do ar. Manter o site leve faz o gasto ficar em zero ou perto disso. Por isso:
 
 - **Fotos grandes** são publicadas em várias larguras, e cada aparelho baixa só a de que precisa (`srcset`). O original fica em `site/originais/img/`, que não é publicado. As larguras de cada foto estão em `site/src/data/fotos.mjs`, e no componente a foto é usada assim:
 
@@ -570,12 +570,21 @@ Os passos A a D abaixo já foram feitos em 22/11/2026. Ficam registrados aqui pa
 
 | Item | Valor |
 |---|---|
-| Projeto Firebase / Google Cloud | `adote-vica` (plano Spark, gratuito) |
+| Projeto Firebase / Google Cloud | `adote-vica`, plano **Blaze** (pago por uso) desde 29/11/2026 |
+| Orçamento | R$ 50/mês, **somente alertas** por e-mail em 50%, 90% e 100% (ver "Plano e custos") |
 | Endereço do Firebase | `https://adote-vica.web.app` |
 | Conta de serviço que publica | `github-deploy@adote-vica.iam.gserviceaccount.com` (sem chave, passo B) |
 | Variáveis no GitHub (*Settings → Secrets and variables → Actions → Variables*) | `FIREBASE_PROJECT_ID`, `GCP_SERVICE_ACCOUNT`, `GCP_WIF_PROVIDER` |
 
-O site é hospedado no **Firebase Hosting**, o serviço de sites estáticos do Google Cloud. Todo projeto Firebase é um projeto do Google Cloud, aparece no mesmo console e na mesma conta de cobrança. O plano gratuito (Spark) comporta este site: 10 GB de armazenamento e 360 MB de transferência por dia. O HTTPS do domínio é emitido automaticamente.
+O site é hospedado no **Firebase Hosting**, o serviço de sites estáticos do Google Cloud. Todo projeto Firebase é um projeto do Google Cloud, aparece no mesmo console e na mesma conta de cobrança. O HTTPS do domínio é emitido automaticamente.
+
+#### Plano e custos
+
+- **Por que o Blaze:** em 29/11/2026, o Firebase avisou que o projeto estava perto de um limite do plano gratuito (Spark). No Spark, ao atingir a cota de transferência (360 MB por dia), o site **sai do ar até o dia seguinte**. No Blaze, a cota gratuita é a mesma (10 GB de armazenamento e 360 MB de transferência por dia). Só o que passar dela é cobrado, cerca de US$ 0,15 por GB, e o site continua no ar.
+- **Orçamento:** em **Google Cloud Console → Faturamento → Orçamentos e alertas**, há um orçamento mensal de **R$ 50** só para o projeto `adote-vica`, do tipo **"Somente alertas"**. Ele manda e-mail aos administradores do faturamento quando o gasto real passa de 50%, 90% e 100% (R$ 25, R$ 45 e R$ 50).
+- **Não use "Aplicação do limite de gastos"** nesse orçamento. Essa opção pausa os serviços ao atingir o valor e tiraria o site do ar, que é o que o Blaze evita.
+- **Gasto esperado:** zero ou perto disso. Depois da otimização das fotos e fontes (seção 7.3), uma primeira visita pesa cerca de 700 KB, e a cota gratuita comporta cerca de 500 visitas novas por dia; visitas repetidas pesam bem menos. Um alerta indica um mês fora do normal, por exemplo uma campanha de anúncios.
+- **Onde acompanhar:** no Firebase, **Hosting → Uso** mostra o armazenamento e a transferência por dia.
 
 Feitos uma vez:
 
