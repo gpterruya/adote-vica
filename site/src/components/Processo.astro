@@ -1,5 +1,6 @@
 ---
 // "Como funciona o processo de adoção": 5 passos numerados + foto.
+import { foto } from '../data/fotos.mjs';
 const passos = [
 	{ texto: 'Conheça os animais disponíveis no Instagram e venha presencialmente para adotar.', ref: '03de54a' },
 	{ texto: 'Preencha o questionário de perfil e passe pela avaliação da equipe (obrigatório ser maior 18).', ref: 'cf08c45', largo: true },
@@ -31,7 +32,14 @@ const passos = [
 		</div>
 
 		<div class="processo__foto" data-ref="b425739">
-			<img src="/img/Group-84.webp" alt="Tutora com cachorro adotado no Vi.Ca" width="635" height="710" loading="lazy" />
+			<img
+				{...foto('Group-84.webp')}
+				sizes="(max-width: 767px) calc(100vw - 60px), 635px"
+				alt="Tutora com cachorro adotado no Vi.Ca"
+				width="635"
+				height="710"
+				loading="lazy"
+			/>
 		</div>
 	</div>
 </section>

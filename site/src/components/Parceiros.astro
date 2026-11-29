@@ -4,18 +4,20 @@
 //   desktop: 3 fotos lado a lado e, abaixo, 3 cartões;
 //   tablet:  pares foto + cartão, 2 por linha;
 //   celular: foto, cartão, foto, cartão…
+import { foto } from '../data/fotos.mjs';
+
 const parceiros = [
 	{
 		nome: 'A Lista de São Francisco',
 		texto: 'Parceira ativa. Fornece resgatados para preparo e adoção.',
-		foto: { desktop: '/img/1.webp', movel: '/img/lista-sao-francisco.webp', largura: 755, altura: 488 },
+		foto: { arquivo: '1.webp', movel: '/img/lista-sao-francisco.webp', largura: 755, altura: 488 },
 		alt: 'Logo da ONG A Lista de São Francisco',
 		ref: 'df734e2',
 	},
 	{
 		nome: 'Protetores independentes',
 		texto: 'Parceira ativa. Fornece resgatados para preparo e adoção.',
-		foto: { desktop: '/img/2.webp', largura: 800, altura: 534 },
+		foto: { arquivo: '2.webp', largura: 800, altura: 534 },
 		alt: 'Protetora independente com cachorro resgatado',
 		ref: 'd5e8086',
 	},
@@ -23,7 +25,7 @@ const parceiros = [
 		nome: 'Canis parceiros',
 		texto:
 			'Alguns canis encaminham ao Vi.Ca matrizes e filhotes que não foram comercializados. O Vi.Ca assume os custos de cuidados e oferece a esses animais a oportunidade de uma adoção responsável e um novo lar.',
-		foto: { desktop: '/img/3.webp', largura: 800, altura: 534 },
+		foto: { arquivo: '3.webp', largura: 800, altura: 534 },
 		alt: 'Filhotes vindos de canil parceiro',
 		ref: 'ca38123',
 	},
@@ -54,7 +56,14 @@ const parceiros = [
 						<li class="parceiros__foto">
 							<picture>
 								{p.foto.movel && <source media="(max-width: 1024px)" srcset={p.foto.movel} />}
-								<img src={p.foto.desktop} alt={p.alt} width={p.foto.largura} height={p.foto.altura} loading="lazy" />
+								<img
+									{...foto(p.foto.arquivo)}
+									sizes="(max-width: 767px) calc(100vw - 80px), (max-width: 1024px) calc(50vw - 50px), 390px"
+									alt={p.alt}
+									width={p.foto.largura}
+									height={p.foto.altura}
+									loading="lazy"
+								/>
 							</picture>
 						</li>
 						<li class="parceiros__item" data-ref={p.ref}>

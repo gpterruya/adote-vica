@@ -2,12 +2,20 @@
 // "Quem adota muda vidas". No Elementor esta seção existia duas vezes
 // (desktop 7bc55a9 e tablet/celular d79ca14); aqui é uma só, e o CSS
 // reorganiza a ordem dos blocos em cada tamanho de tela.
+import { foto } from '../data/fotos.mjs';
 ---
 
 <section class="quem" data-ref="7bc55a9">
 	<div class="wrap quem__grade">
 		<div class="quem__foto" data-ref="bc2d6b4">
-			<img src="/img/Group-22.webp" alt="Equipe do Vi.Ca com cães adotados" width="559" height="431" loading="lazy" />
+			<img
+				{...foto('Group-22.webp')}
+				sizes="(max-width: 767px) calc(100vw - 100px), (max-width: 1024px) calc(50vw - 60px), 559px"
+				alt="Equipe do Vi.Ca com cães adotados"
+				width="559"
+				height="431"
+				loading="lazy"
+			/>
 		</div>
 
 		<div class="quem__texto" data-ref="571467a">
@@ -31,7 +39,8 @@
 			</p>
 			<img
 				class="quem__missao-foto"
-				src="/img/Group-83.webp"
+				{...foto('Group-83.webp')}
+				sizes="(max-width: 767px) calc(100vw - 100px), 555px"
 				alt=""
 				width="555"
 				height="467"

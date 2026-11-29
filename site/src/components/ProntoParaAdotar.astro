@@ -1,5 +1,6 @@
 ---
 // "Pronto para adotar?": chamada final com botão para o rodapé (contato).
+import { foto } from '../data/fotos.mjs';
 ---
 
 <section class="pronto" data-ref="b143f3f">
@@ -13,7 +14,15 @@
 				<a class="botao pronto__botao" href="#contato" data-ref="6b34ca4">fale com a equipe</a>
 			</div>
 			<div class="pronto__foto" data-ref="02f185d">
-				<img src="/img/pet-1024x817.webp" alt="Buldogue e gato em caminhas" width="1024" height="817" loading="lazy" data-ref="937daee" />
+				<img
+					{...foto('pet-1024x817.webp')}
+					sizes="(max-width: 767px) 257px, 41vw"
+					alt="Buldogue e gato em caminhas"
+					width="1024"
+					height="817"
+					loading="lazy"
+					data-ref="937daee"
+				/>
 			</div>
 		</div>
 	</div>

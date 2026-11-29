@@ -1,31 +1,32 @@
 ---
 // "Na mídia": reportagens sobre o Vi.Ca.
+import { foto } from '../data/fotos.mjs';
 const materias = [
 	{
 		veiculo: 'Portal Vipzinho',
 		titulo: 'Por que o processo de adoção de cães é tão rigoroso? Clínica de São Paulo detalha cada etapa; saiba tudo',
-		imagem: { src: '/img/portal-vipzinho.webp', largura: 467, altura: 195 },
+		imagem: { arquivo: 'portal-vipzinho.webp', largura: 467, altura: 195 },
 		link: 'https://vipzinho.com.br/por-que-o-processo-de-adocao-de-caes-e-tao-rigoroso-clinica-de-sao-paulo-detalha-cada-etapa-saiba-tudo/',
 		ref: 'a87baab',
 	},
 	{
 		veiculo: 'Portal Vipzinho',
 		titulo: 'Resgatados de canil, Dálmatas filhotes estão disponíveis para adoção em petshop de São Paulo',
-		imagem: { src: '/img/Union-1.webp', largura: 467, altura: 195 },
+		imagem: { arquivo: 'Union-1.webp', largura: 467, altura: 195 },
 		link: 'https://vipzinho.com.br/resgatados-de-canil-dalmatas-filhotes-estao-disponiveis-para-adocao-em-petshop-de-sao-paulo/',
 		ref: '7fc3516',
 	},
 	{
 		veiculo: 'Record News',
 		titulo: 'Reportagem realizada pela Rede Record mostrando um pouco mais sobre o Adote Vi.Ca.',
-		imagem: { src: '/img/frame_4.webp', largura: 467, altura: 195, arredondada: true },
+		imagem: { arquivo: 'frame_4.webp', largura: 467, altura: 195, arredondada: true },
 		link: 'https://www.instagram.com/reel/DCxqZEtJe_7/?igsh=MWRpeXB4d2s4YWdyMQ%3D%3D',
 		ref: '5530339',
 	},
 	{
 		veiculo: 'Panorama Pet&Vet',
 		titulo: 'Adote Vica muda a lógica da adoção no Brasil',
-		imagem: { src: '/img/panorama-pet-vet.webp', largura: 1024, altura: 428, arredondada: true },
+		imagem: { arquivo: 'panorama-pet-vet.webp', largura: 1024, altura: 428, arredondada: true },
 		link: 'https://panoramapetvet.com.br/adote-vica-muda-a-logica-da-adocao-no-brasil/',
 		ref: 'ae938a5',
 		tituloMenor: true,
@@ -45,7 +46,8 @@ const materias = [
 					<li class="midia__item" data-ref={m.ref}>
 						<img
 							class:list={['midia__imagem', { 'midia__imagem--arredondada': m.imagem.arredondada }]}
-							src={m.imagem.src}
+							{...foto(m.imagem.arquivo)}
+							sizes="(max-width: 767px) calc(100vw - 92px), (max-width: 1024px) calc(50vw - 125px), 170px"
 							alt={`Logo ${m.veiculo}`}
 							width={m.imagem.largura}
 							height={m.imagem.altura}

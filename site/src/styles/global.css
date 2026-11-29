@@ -8,21 +8,21 @@
 
 @font-face {
 	font-family: "TT Hazelnuts";
-	src: url("/fonts/TTHazelnuts-Medium-Trial-BF6401510beb891.ttf") format("truetype");
+	src: url("/fonts/TTHazelnuts-Medium.woff2") format("woff2");
 	font-weight: 100 600;
 	font-display: swap;
 }
 
 @font-face {
 	font-family: "TT Hazelnuts";
-	src: url("/fonts/TTHazelnuts-Bold-Trial-BF6401510d9e770.ttf") format("truetype");
+	src: url("/fonts/TTHazelnuts-Bold.woff2") format("woff2");
 	font-weight: 700 900;
 	font-display: swap;
 }
 
 @font-face {
 	font-family: "Intro Script";
-	src: url("/fonts/IntroScript-Medium.ttf") format("truetype");
+	src: url("/fonts/IntroScript-Medium.woff2") format("woff2");
 	font-weight: 400;
 	font-display: swap;
 }
