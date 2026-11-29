@@ -6,13 +6,15 @@
     "dev": "astro dev --host",
     "build": "astro build",
     "preview": "astro preview --host",
-    "check": "node scripts/verificar.mjs"
+    "check": "node scripts/verificar.mjs",
+    "midia": "node scripts/otimizar-midia.mjs"
   },
   "dependencies": {
     "astro": "5.1.1"
   },
   "devDependencies": {
     "playwright": "1.49.1",
+    "subset-font": "^2.9.0",
     "wait-on": "8.0.1"
   }
 }

@@ -3,6 +3,7 @@
 // qualquer endereço que não exista). Mesmo visual da 404 do plugin vica-custom.
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site';
+import { foto } from '../data/fotos.mjs';
 const ano = new Date().getFullYear();
 ---
 
@@ -27,7 +28,14 @@ const ano = new Date().getFullYear();
 						ou fale com a equipe: <a href={`tel:${site.telefone.e164}`}>{site.telefone.exibicao}</a>
 					</p>
 				</div>
-				<img class="p404__imagem" src="/img/pet-1024x817.webp" alt="Buldogue e gato em caminhas" width="1024" height="817" />
+				<img
+					class="p404__imagem"
+					{...foto('pet-1024x817.webp')}
+					sizes="(max-width: 767px) min(320px, 100vw - 80px), (max-width: 1024px) 45vw, 500px"
+					alt="Buldogue e gato em caminhas"
+					width="1024"
+					height="817"
+				/>
 			</div>
 		</main>
 

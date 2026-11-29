@@ -69,6 +69,15 @@ for (const f of htmls) {
 		if (!existe) erros.push(`${nome}: link interno quebrado: ${url}`);
 	}
 
+	// 6b) Todas as versões listadas em srcset (não só a primeira)
+	for (const [, lista] of html.matchAll(/srcset="([^"]+)"/g)) {
+		for (const item of lista.split(',')) {
+			const url = item.trim().split(/\s+/)[0];
+			if (url.startsWith('/') && !fs.existsSync(path.join(dist, decodeURIComponent(url))))
+				erros.push(`${nome}: imagem do srcset não existe: ${url}`);
+		}
+	}
+
 	// 7) Âncoras internas (#compromissos, #contato…) precisam existir na página
 	for (const [, ancora] of html.matchAll(/href="#([^"]+)"/g)) {
 		if (!html.includes(`id="${ancora}"`)) erros.push(`${nome}: âncora #${ancora} não existe na página.`);

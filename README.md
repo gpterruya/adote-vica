@@ -463,15 +463,18 @@ site/
 │   │                               ProntoParaAdotar, Rodape
 │   ├── layouts/Base.astro        ← <head> (SEO, Tag Manager, ícones) e botão de telefone
 │   ├── data/site.ts              ← título, descrição, telefone, endereço, IDs do Google
+│   ├── data/fotos.mjs            ← fotos com várias larguras (srcset), ver 7.3
 │   └── styles/global.css         ← fontes, cores, botões e regras comuns
+├── originais/                    ← fotos e fontes em tamanho original (NÃO publicadas)
 ├── public/                       ← arquivos copiados como estão
-│   ├── img/                      ← imagens (as mesmas dos uploads do WordPress)
-│   ├── fonts/                    ← TT Hazelnuts e Intro Script
+│   ├── img/                      ← imagens; as fotos grandes em várias larguras (*-400.webp…)
+│   ├── fonts/                    ← TT Hazelnuts e Intro Script em WOFF2, só com os caracteres usados
 │   └── robots.txt
 ├── firebase.json                 ← Firebase Hosting: cache, redirecionamentos, cabeçalhos
 └── scripts/
     ├── verificar.mjs             ← regras que bloqueiam a publicação (7.4)
     ├── capturas.mjs              ← capturas de tela em 6 tamanhos de tela
+    ├── otimizar-midia.mjs        ← gera as fotos leves e as fontes WOFF2 (`npm run midia`)
     ├── converter-webp.mjs        ← converte PNG/JPG para WebP
     └── comparar.js               ← compara medidas com o site antigo (migração)
 ```
@@ -514,7 +517,30 @@ npm run build && npm run check
 | Telefone, endereço, título e descrição do Google | `site/src/data/site.ts` (vale para o site inteiro) |
 | Perguntas frequentes | `site/src/components/Faq.astro` (lista no topo do arquivo) |
 | Reportagens "Na mídia" | `site/src/components/NaMidia.astro` (lista no topo do arquivo) |
-| Imagem nova | coloque em `site/public/img/` e use `/img/nome.webp` |
+| Imagem pequena (ícone, logo, enfeite) | coloque em `site/public/img/` e use `/img/nome.webp` |
+| Foto grande, ou trocar uma das fotos atuais | ver "Fotos e fontes leves", logo abaixo |
+
+#### Fotos e fontes leves
+
+No plano gratuito do Firebase Hosting, a transferência é limitada a **360 MB por dia**. Se o limite for atingido, o site sai do ar até o dia seguinte. Por isso:
+
+- **Fotos grandes** são publicadas em várias larguras, e cada aparelho baixa só a de que precisa (`srcset`). O original fica em `site/originais/img/`, que não é publicado. As larguras de cada foto estão em `site/src/data/fotos.mjs`, e no componente a foto é usada assim:
+
+  ```astro
+  <img {...foto('2.webp')} sizes="(max-width: 767px) calc(100vw - 80px), 390px" alt="…" width="800" height="534" loading="lazy" />
+  ```
+
+  `sizes` diz ao navegador a largura em que a foto aparece em cada tamanho de tela.
+- **Fontes** são publicadas em WOFF2, só com os caracteres do português (letras acentuadas, aspas e travessões tipográficos, ª/º). Os originais `.ttf` ficam em `site/originais/fonts/`.
+
+Para trocar ou incluir uma foto grande:
+
+1. Coloque o original em `site/originais/img/`, com o mesmo nome para substituir uma foto.
+2. Se for uma foto nova, acrescente o nome e as larguras em `site/src/data/fotos.mjs`.
+3. Rode `npm run midia`. Ele gera `site/public/img/<nome>-<largura>.webp` e mostra o peso de cada versão.
+4. No componente, use `{...foto('<nome>.webp')}` com um `sizes` adequado.
+
+A verificação (`npm run check`) confere que todas as versões citadas nos `srcset` existem. Em 29/11/2026, depois desta otimização, uma primeira visita completa pesava cerca de 660 KB no celular e 735 KB no computador; antes, eram cerca de 1,5 MB.
 
 Ao colar texto vindo de e-mail ou documento, confira que não vieram aspas curvas ou espaços estranhos. Não use `R$`: a verificação bloqueia a publicação (ver "Valores de serviços", seção 3.3).
 
