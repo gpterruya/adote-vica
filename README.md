@@ -441,6 +441,27 @@ Se depois de uma semana o resultado ainda mostrar o texto antigo, peça a remoç
 - **Trocar para uma propriedade de domínio** (cobre `http`, `https` e `www` de uma vez): crie uma propriedade do tipo **Domínio** (`adotevica.com.br`) e verifique com o registro **TXT** que o Google indicar, adicionado no **DNS da Cloudflare**.
 - **O site ganhar páginas novas:** acrescente o endereço à lista `paginas` em `site/src/pages/sitemap_index.xml.ts`. Não é preciso reenviar o sitemap.
 
+### E-mail "Novos motivos impedem que as páginas sejam indexadas"
+
+Esse e-mail chegou em 30/11/2026, uma semana depois da troca do WordPress pelo site estático. Em **Indexação → Páginas → "Por que as páginas não foram indexadas"**, havia:
+
+| Motivo | Endereços | Situação |
+|---|---|---|
+| Não encontrado (404) | `/wp-login.php?action=lostpassword`, `/wp-*.php`, `/e-floating-buttons/telefone/`, `/wp-includes/js/wp-emoji-release.min.js`, `/wp-content/uploads/sb-instagram-feed-images/` | Partes internas do WordPress, do Elementor e do plugin do Instagram, que não existem no site novo. O 404 é a resposta correta. |
+| Excluída pela tag "noindex" | `/wp-admin/admin.php?page=sbi-feed-builder` e `/wp-login.php?redirect_to=…` | Painel do WordPress, já marcado para não indexar desde set./2026. |
+| Página com redirecionamento | `www` e/ou `http://` | Redirecionam para `https://adotevica.com.br/`, que é o comportamento certo (seção 7.5). |
+| Página alternativa com tag canônica adequada, Rastreada mas não indexada, Bloqueada por outro 4xx | poucos endereços antigos ou com parâmetros (`/?…`) | Decisão do Google ou herança do WordPress, sem efeito no site. |
+
+A página inicial continuava indexada: em **Inspeção de URL**, com `https://adotevica.com.br/`, aparecia "O URL está no Google". **Nada precisou ser corrigido.**
+
+Se o e-mail voltar:
+
+1. Confira a **Inspeção de URL** da página inicial. Se não aparecer "O URL está no Google", o problema é real.
+2. Em **Indexação → Páginas**, abra os motivos cuja **Tendência** subiu e veja os **Exemplos**.
+3. Endereços com `wp-` ou `/e-floating-buttons/`, ou de plugins do WordPress: **deixe como estão**. O Google os remove do relatório sozinho em algumas semanas, sem precisar clicar em "Validar correção".
+4. **Não redirecione esses endereços para a página inicial.** O Google trata esse redirecionamento como um "404 disfarçado" (soft 404), e o 404 deixa claro que eles não existem mais. Só vale criar redirecionamento (em `site/firebase.json`, `redirects`) para um endereço antigo que tenha um equivalente real no site novo, por exemplo uma imagem que ainda recebe visitas.
+5. Motivos que indicam **problema real** e precisam de correção: "Erro de servidor (5xx)", "Bloqueada pelo robots.txt", ou "Excluída pela tag noindex" em um endereço do site novo.
+
 ---
 
 ## 7. Site estático (Astro) — o site no ar
