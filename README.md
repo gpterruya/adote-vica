@@ -437,7 +437,9 @@ Se depois de uma semana o resultado ainda mostrar o texto antigo, peça a remoç
 
 **Como saber se o Google já leu a versão nova:** na mesma inspeção, abra **Indexação das páginas** e compare a data e a hora do **Último rastreamento** com a hora em que a mudança foi publicada. O horário da publicação está na execução do workflow, em *Actions*, na `main`. Se o rastreamento for anterior, o Google ainda guarda a versão antiga. Para ter certeza, clique em **Ver a página rastreada** e confira o `<title>` no HTML que o Google guardou. Não peça a indexação de novo enquanto espera: o Google limita os pedidos por dia, e repetir não acelera.
 
-Exemplo (5/12/2026): o texto com "transferência de guarda" (seção 7.3) foi publicado no início da tarde, e a indexação foi pedida logo depois. A inspeção mostrava "O URL está no Google", mas o último rastreamento era das 13:08, anterior à publicação, e a página rastreada ainda tinha o título "…Centro de Reabilitação e Adoção Responsável". Era só esperar o próximo rastreamento.
+Exemplo (5/12/2026): o texto com "transferência de guarda" (seção 7.3) foi publicado no início da tarde, e a indexação foi pedida logo depois. A inspeção mostrava "O URL está no Google", mas o último rastreamento era das 13:08, anterior à publicação, e a página rastreada ainda tinha o título "…Centro de Reabilitação e Adoção Responsável". Era só esperar o próximo rastreamento. Numa nova conferência no mesmo dia, horas depois do pedido, o rastreamento continuava o das 13:08, o que é normal: o pedido fica numa fila que leva de algumas horas a poucos dias.
+
+**"Erro temporário de processamento" no campo Sitemaps da Inspeção de URL:** na conferência de 5/12/2026, esse campo, que antes mostrava `https://adotevica.com.br/sitemap_index.xml`, passou a mostrar essa mensagem. No relatório **Sitemaps** (menu lateral), o sitemap continuava **Processado**, com 1 página encontrada e última leitura em 3/12. Era só uma falha momentânea na tela de inspeção, sem nada a corrigir. Só investigue se o próprio relatório **Sitemaps** mostrar erro.
 
 ### Conferência pelo Claude (navegador do app)
 
