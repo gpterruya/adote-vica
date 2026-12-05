@@ -6,7 +6,7 @@
 	<div class="wrap hero__conteudo">
 		<img class="hero__logo" src="/img/logo-topo.svg" alt="Vi.Ca" width="178" height="47" data-ref="f6420b7" />
 
-		<h1 class="hero__titulo" data-ref="b965320">Adote Vi.Ca — Centro de REABILITAÇÃO e Adoção</h1>
+		<h1 class="hero__titulo" data-ref="b965320">Adote Vi.Ca — Centro de REABILITAÇÃO e Transferência de Guarda</h1>
 
 		<!-- "responsável" continua sendo só um span (não é título), como no site antigo -->
 		<span class="hero__responsavel" aria-hidden="true" data-ref="e6ddbb5">responsável</span>
@@ -76,6 +76,20 @@
 	@media (min-width: 768px) and (max-width: 1024px) {
 		.hero__titulo {
 			font-size: min(55px, 6vw);
+		}
+	}
+
+	/* Tablet deitado e notebooks baixos (até 800px de altura, ex.: iPad
+	   1024×768): com o título "…e Transferência de Guarda" em 5 linhas, o
+	   botão ficava logo abaixo da primeira tela. Menos espaço entre os
+	   blocos traz o botão de volta. */
+	@media (min-width: 768px) and (max-height: 800px) {
+		.hero__conteudo {
+			gap: 12px;
+		}
+
+		.hero__responsavel {
+			margin-top: -12px;
 		}
 	}
 
