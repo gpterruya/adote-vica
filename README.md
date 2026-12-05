@@ -435,6 +435,20 @@ O Google pode continuar mostrando o texto antigo nos resultados por dias. Para a
 
 Se depois de uma semana o resultado ainda mostrar o texto antigo, peça a remoção em **Remoções → Remoções de conteúdo desatualizado**.
 
+**Como saber se o Google já leu a versão nova:** na mesma inspeção, abra **Indexação das páginas** e compare a data e a hora do **Último rastreamento** com a hora em que a mudança foi publicada. O horário da publicação está na execução do workflow, em *Actions*, na `main`. Se o rastreamento for anterior, o Google ainda guarda a versão antiga. Para ter certeza, clique em **Ver a página rastreada** e confira o `<title>` no HTML que o Google guardou. Não peça a indexação de novo enquanto espera: o Google limita os pedidos por dia, e repetir não acelera.
+
+Exemplo (5/12/2026): o texto com "transferência de guarda" (seção 7.3) foi publicado no início da tarde, e a indexação foi pedida logo depois. A inspeção mostrava "O URL está no Google", mas o último rastreamento era das 13:08, anterior à publicação, e a página rastreada ainda tinha o título "…Centro de Reabilitação e Adoção Responsável". Era só esperar o próximo rastreamento.
+
+### Conferência pelo Claude (navegador do app)
+
+O Search Console não tem conector para o Claude. Para o Claude conferir os relatórios, o Search Console é aberto no **painel de navegador do app do Claude** e **o próprio Gabriel faz o login**, com a conta Google dele que tem acesso à propriedade. O Claude não digita senha nem código.
+
+- Com o login feito, o Claude consegue ler a **Visão geral**, a **Inspeção de URL**, as **Páginas** e os **Sitemaps**. Ele só lê.
+- O login fica salvo nesse painel e dá acesso à conta Google inteira naquele navegador, não só ao Search Console. **Para tirar o acesso**, saia da conta nesse painel (ícone da conta → *Sair*).
+- Alternativa, se um dia o Search Console for acompanhado com frequência: dar à conta de serviço `github-deploy@adote-vica.iam.gserviceaccount.com` permissão **Restrita**, que só permite ler, e consultar a API do Search Console por um workflow do GitHub, sem senha. Ainda não foi feito.
+
+Situação em 5/12/2026: 7.427 cliques vindos da busca nos 3 meses anteriores; 2 páginas indexadas (a página inicial e uma variação dela) e 14 não indexadas, todas endereços antigos do WordPress (ver "E-mail 'Novos motivos impedem…'", mais abaixo).
+
 ### Para mudar a verificação ou o sitemap
 
 - **Outra conta precisa de acesso:** em **Configurações → Usuários e permissões**, adicione o e-mail. Não é preciso verificar de novo.
