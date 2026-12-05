@@ -1,6 +1,6 @@
 // Dados gerais do site, usados em mais de um lugar.
 export const site = {
-	titulo: 'Adote Vi.Ca - Centro de Reabilitação e Adoção Responsável',
+	titulo: 'Adote Vi.Ca - Centro de Reabilitação e Transferência de Guarda Responsável',
 	descricao:
 		'Somos uma empresa privada com o objetivo de conectar animais resgatados por ONGs e protetores parceiros a lares e famílias responsáveis. Não somos ONG. Não vendemos animais.',
 	telefone: {

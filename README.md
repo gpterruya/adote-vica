@@ -413,9 +413,9 @@ O título que aparece na aba do navegador, no Google e na prévia de links (What
 
 | Onde aparece | Valor atual | Onde editar (site atual) |
 |---|---|---|
-| `<title>`, `og:title` e dados estruturados | Adote Vi.Ca - Centro de Reabilitação e Adoção Responsável | `site/src/data/site.ts`, campo `titulo` |
+| `<title>`, `og:title` e dados estruturados | Adote Vi.Ca - Centro de Reabilitação e Transferência de Guarda Responsável | `site/src/data/site.ts`, campo `titulo` |
 | Meta descrição (texto cinza no Google) | Somos uma empresa privada com o objetivo de conectar animais resgatados… | `site/src/data/site.ts`, campo `descricao` |
-| H1 (título visível no topo) | Adote Vi.Ca — Centro de REABILITAÇÃO e Adoção | `site/src/components/Hero.astro` |
+| H1 (título visível no topo) | Adote Vi.Ca — Centro de REABILITAÇÃO e Transferência de Guarda | `site/src/components/Hero.astro` |
 
 No WordPress (legado), o título vinha do quadro **Yoast SEO** da página inicial, e o H1, do Elementor. Depois de publicar uma mudança, confira:
 
@@ -564,6 +564,21 @@ Para trocar ou incluir uma foto grande:
 A verificação (`npm run check`) confere que todas as versões citadas nos `srcset` existem. Em 29/11/2026, depois desta otimização, uma primeira visita completa pesava cerca de 660 KB no celular e 735 KB no computador; antes, eram cerca de 1,5 MB.
 
 Ao colar texto vindo de e-mail ou documento, confira que não vieram aspas curvas ou espaços estranhos. Não use `R$`: a verificação bloqueia a publicação (ver "Valores de serviços", seção 3.3).
+
+#### Vocabulário: "transferência de guarda", não "adoção"
+
+Desde dez./2026, o texto do site não usa "adoção", "adotar" nem "adotante". O nome **Adote Vi.Ca** continua como está. Ao escrever um texto novo, use:
+
+| Em vez de | Use |
+|---|---|
+| adoção (processo, documento, taxa) | **transferência de guarda** |
+| adoção (sentido afetivo) | **novo lar** / **acolhimento** |
+| adotar | **acolher** / **levar para casa** |
+| adotante(s) | **tutor(es)** |
+| Termo de Adoção | **Termo de Transferência de Guarda Responsável** |
+| Quem adota muda vidas | **Quem acolhe muda vidas** |
+
+Exceções: o nome **Adote Vi.Ca** e os títulos das reportagens em "Na mídia", que são de outros veículos e ficam como foram publicados.
 
 ### 7.4 Verificações automáticas (GitHub Actions)
 
