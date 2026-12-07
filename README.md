@@ -152,7 +152,7 @@ Exceções: o nome **Adote Vi.Ca** e os títulos das reportagens em "Na mídia",
 
 #### ⚠️ Valores de serviços: proibido divulgar
 
-Por orientação do jurídico (Ferraz de Camargo Advogados, outubro de 2026), em atendimento ao **Código de Ética Veterinária**, o site **não pode mostrar valores** de consultas, castrações, taxa de transferência de guarda ou outros procedimentos médico-veterinários. Isso vale também para texto oculto, porque o Google e qualquer pessoa leem o código da página. Antes da mudança, o jurídico registrou o site como estava no **Verifact** (relatório `registro_6ac93ce86336dcf9.pdf`), que deve ficar arquivado pela empresa.
+Por orientação do jurídico (outubro de 2026), em atendimento ao **Código de Ética Veterinária**, o site **não pode mostrar valores** de consultas, castrações, taxa de transferência de guarda ou outros procedimentos médico-veterinários. Isso vale também para texto oculto, porque o Google e qualquer pessoa leem o código da página.
 
 Onde isso aparece no site:
 
@@ -162,7 +162,7 @@ Onde isso aparece no site:
 | "Custos e transparência", cartão da esquerda | **Custos Diretos – Responsabilidade do Tutor**: *Taxa de Transferência de Guarda* (só a lista do que inclui) e *Custos da Castração* ("Entre em contato conosco para informações sobre valores: (11) 3885-0749.") | `site/src/components/Custos.astro` |
 | Faixa azul | "Valores refletem protocolos clínicos reais…" (sem valor nenhum) | `site/src/components/Compromissos.astro` |
 
-O antigo bloco "Valores de referência", com R$ 855, R$ 2.750 e um cartão oculto de R$ 780, foi excluído e não existe no site novo.
+O antigo bloco "Valores de referência", que mostrava preços, foi excluído e não existe no site novo.
 
 **A verificação automática bloqueia a publicação** se aparecer `R$` seguido de número em qualquer arquivo do site (`site/scripts/verificar.mjs`, regra 1). Se algum dia valores voltarem a ser permitidos, essa regra precisa ser revista junto.
 
