@@ -1,9 +1,11 @@
-
 # =========================================================
-# WordPress - instalação local restaurada pelo Duplicator
+# Site estático (Astro)
 # =========================================================
 
-/duplicator/
+/site/node_modules/
+/site/dist/
+/site/.astro/
+/site/capturas/
 
 # =========================================================
 # Ambiente e credenciais
@@ -14,18 +16,11 @@
 !.env.example
 
 # =========================================================
-# Docker - configurações locais
-# =========================================================
-
-docker-compose.override.yml
-
-# =========================================================
 # Logs e arquivos temporários
 # =========================================================
 
 *.log
 *.tmp
-/status.txt
 
 # =========================================================
 # Sistema operacional e IDE
@@ -37,19 +32,10 @@ Thumbs.db
 .idea/
 
 # =========================================================
-# Pacotes gerados para deploy (ex.: vica-custom.zip)
+# Sobras locais do site antigo (WordPress), fora do Git.
+# Podem existir na pasta de quem trabalhou na migração.
 # =========================================================
 
+/duplicator/
 /dist/
-
-# Material de referência do site antigo (HTML/CSS baixados da produção)
 /.ref/
-
-# =========================================================
-# Site estático (Astro)
-# =========================================================
-
-/site/node_modules/
-/site/dist/
-/site/.astro/
-/site/capturas/
