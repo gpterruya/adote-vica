@@ -4,7 +4,7 @@
 #   push na main → site oficial (adotevica.com.br)
 # A publicação só acontece se todas as verificações passarem e se as
 # variáveis FIREBASE_PROJECT_ID, GCP_WIF_PROVIDER e GCP_SERVICE_ACCOUNT
-# estiverem configuradas no repositório (README, seção 7.5).
+# estiverem configuradas no repositório (README, seção 1.5).
 #
 # Autenticação sem chave (Workload Identity Federation): o GitHub prova ao
 # Google, a cada execução, que é este repositório, e recebe um acesso
